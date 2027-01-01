@@ -56,6 +56,34 @@ const projects = [
     github: "https://github.com/shivanjayb/tedx26",
     link: "https://tedxkkwieer.com/",
     linkLabel: "Event Website"
+  },
+  {
+    name: 'TRADE LIFECYCLE EVENT ENGINE',
+    title: (
+      <>
+        TRADE LIFECYCLE <br />
+        EVENT <span className="font-light italic text-gray-300 lowercase font-serif">engine</span>
+      </>
+    ),
+    description: "I built an engine that checks daily market prices for coupon payments, barrier breaches and early redemptions on structured products. Celery and Redis run the scheduled jobs, and a PostgreSQL constraint stops reruns from recording an event twice. It also has an audit log, four access roles and live alerts. Built with FastAPI and Next.js.",
+    image: "/assets/projects/trade-lifecycle-engine.webp",
+    github: "https://github.com/shivanjayb/Project-Trade-Lifecycle-Event-Engine/tree/main/trade-lifecycle-engine",
+    link: "https://tlee-trade-engine.vercel.app/",
+    linkLabel: "UI Preview"
+  },
+  {
+    name: 'COMPANY BRAIN',
+    title: (
+      <>
+        COMPANY BRAIN <br />
+        KNOWLEDGE <span className="font-light italic text-gray-300 lowercase font-serif">assistant</span>
+      </>
+    ),
+    description: "I built an assistant that answers questions from a company’s GitHub, Notion, Slack and PDF content. A LangGraph pipeline routes each question by department, retrieves the evidence and returns a cited answer with a confidence score. Questions it can’t answer are logged to show gaps in the documentation. Built with FastAPI, ChromaDB and React.",
+    image: "/assets/projects/company-brain.webp",
+    github: "https://github.com/shivanjayb/company-brain",
+    link: "https://company-brain-black.vercel.app/",
+    linkLabel: "UI Preview"
   }
 ];
 
