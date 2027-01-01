@@ -24,8 +24,8 @@ function App() {
         <div className="animate-fade-in-up">
           <Navbar />
           <About />
-          <Services />
           <Project onCtaClick={() => setShowComingSoon(true)} />
+          <Services />
           <ContactSection />
           <Footer />
         </div>

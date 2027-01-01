@@ -84,6 +84,130 @@ const projects = [
     github: "https://github.com/shivanjayb/company-brain",
     link: "https://company-brain-black.vercel.app/",
     linkLabel: "UI Preview"
+  },
+  {
+    name: 'CLOTHESLY WEATHER WARDROBE APP',
+    title: (
+      <>
+        CLOTHESLY <span className="font-light italic text-gray-300 lowercase font-serif">weather</span><br />
+        WARDROBE APP
+      </>
+    ),
+    description: "I built a Flutter app that picks an outfit from the clothes you own. It reads the local forecast and adjusts for your style, the occasion and how easily you feel the cold, then explains each choice. Supabase handles accounts and saved wardrobes.",
+    image: "/assets/projects/clothesly.webp",
+    github: "https://github.com/shivanjayb/Clothesly"
+  },
+  {
+    name: 'BNPL CREDIT SCORING API',
+    title: (
+      <>
+        BNPL CREDIT <br />
+        SCORING <span className="font-light italic text-gray-300 lowercase font-serif">api</span>
+      </>
+    ),
+    description: "I built a prototype that decides buy now, pay later applications at checkout. A scikit-learn model estimates the risk, then a separate rules layer sets the credit limit and repayment plan and gives the reasons. The project includes a load-test tool and a React dashboard for latency, approvals and scores. Built with FastAPI and Redis.",
+    image: "/assets/projects/bnpl-credit-scoring.webp",
+    github: "https://github.com/shivanjayb/BNPL-Credit-Scoring"
+  },
+  {
+    name: 'ANATOMY EXPLORER AR',
+    title: (
+      <>
+        ANATOMY <span className="font-light italic text-gray-300 lowercase font-serif">ar</span><br />
+        3D EXPLORER
+      </>
+    ),
+    description: "I built an interactive Unity atlas with 3,250 selectable body structures, from muscles and bones to nerves and organs. Students can search, isolate and rotate each layer. A companion mobile prototype places anatomy layers over a person seen through the camera, using ARKit on iOS and ML Kit on Android.",
+    image: "/assets/projects/anatomy-explorer-ar.webp",
+    github: "https://github.com/shivanjayb/Anatomy-Explorer-in-AR"
+  },
+  {
+    name: 'UIUX STUDIO AGENT SKILL',
+    title: (
+      <>
+        UIUX STUDIO <br />
+        AGENT <span className="font-light italic text-gray-300 lowercase font-serif">skill</span>
+      </>
+    ),
+    description: "I made an open-source skill that helps coding agents research, review and improve interfaces. Its Python tools check source code against 15 rules and prepare survey forms and briefs for seven review areas, including accessibility and usability. It runs on the Python standard library and needs no API key.",
+    image: "/assets/projects/uiux-studio.webp",
+    github: "https://github.com/shivanjayb/uiux-studio",
+    link: "https://github.com/shivanjayb/uiux-studio/releases/latest",
+    linkLabel: "Latest Release"
+  },
+  {
+    name: 'INNOV-ERA 2025 HACKATHON WEBSITE',
+    title: (
+      <>
+        INNOV-ERA <span className="font-light italic text-gray-300 lowercase font-serif">2025</span><br />
+        HACKATHON WEBSITE
+      </>
+    ),
+    description: "A team project for Innov-Era 2025, a national hackathon. The website brings the themes, rules, timeline and organiser details into one place for participants, with an animated entry experience. Built with React, Vite and Tailwind CSS.",
+    image: "/assets/projects/innov-era.webp",
+    github: "https://github.com/shivanjayb/Innovera"
+  },
+  {
+    name: 'DESOC CLUB PORTAL',
+    title: (
+      <>
+        DESOC <span className="font-light italic text-gray-300 lowercase font-serif">club</span><br />
+        EVENT PORTAL
+      </>
+    ),
+    description: "A team project for DESOC, the Computer Science and Design student club. Visitors can browse events and register online, while organisers manage registrations, events and announcements from an admin dashboard. Built with React, Express and MongoDB.",
+    image: "/assets/projects/desoc.webp",
+    github: "https://github.com/shivanjayb/desoc"
+  },
+  {
+    name: 'TECHSABHA DEBATE WEBSITE',
+    title: (
+      <>
+        TECHSABHA <span className="font-light italic text-gray-300 lowercase font-serif">debate</span><br />
+        EVENT WEBSITE
+      </>
+    ),
+    description: "A team project for TechSabha, a college debate competition that mixes Greek mythology with technology topics. The website explains the format, counts down to the event and introduces the two organising clubs. Built with HTML, CSS and JavaScript.",
+    image: "/assets/projects/techsabha.webp",
+    github: "https://github.com/shivanjayb/DSSoC",
+    link: "https://techsabha.netlify.app/",
+    linkLabel: "Live Website"
+  },
+  {
+    name: 'SOLAR SYSTEM SIMULATION',
+    title: (
+      <>
+        SOLAR SYSTEM <br />
+        ORBIT <span className="font-light italic text-gray-300 lowercase font-serif">simulation</span>
+      </>
+    ),
+    description: "An academic computer graphics project that animates the planets along elliptical orbits around the Sun. The C++ program calculates each orbit with sine and cosine and draws the moving scene with the BGI graphics library.",
+    image: "/assets/projects/solar-system.webp",
+    github: "https://github.com/shivanjayb/Simulation-of-the-Solar-System-Using-Graph-Representation"
+  },
+  {
+    name: 'CALL CENTER MANAGEMENT SYSTEM',
+    title: (
+      <>
+        CALL CENTER <br />
+        MANAGEMENT <span className="font-light italic text-gray-300 lowercase font-serif">system</span>
+      </>
+    ),
+    description: "An academic data structures project in C++. A menu-driven program uses a stack to add, answer and track calls, with the latest call handled first. The repository also includes a visual linked-list explorer with a memory game.",
+    image: "/assets/projects/call-center.webp",
+    github: "https://github.com/shivanjayb/Call-Center-Management-System-using-Stack"
+  },
+  {
+    name: 'DUAL LED FLASHER PCB',
+    title: (
+      <>
+        DUAL LED <span className="font-light italic text-gray-300 lowercase font-serif">flasher</span><br />
+        PCB DESIGN
+      </>
+    ),
+    description: "A hardware project designed in Proteus, from circuit schematic to PCB layout. Two transistors and two timing capacitors switch a pair of LEDs on and off in turn, and a variable resistor adjusts the speed.",
+    image: "/assets/projects/led-flasher.webp",
+    github: "https://github.com/shivanjayb/LEDFlasher-PCB-Design-via-Proteus"
   }
 ];
 
@@ -128,14 +252,15 @@ const Project = () => {
                 <img
                   src={proj.image}
                   alt={proj.name}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100 grayscale hover:grayscale-0"
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
                 />
               </div>
 
               {/* Text Side */}
               <div className="w-full lg:w-5/12 flex flex-col items-start">
                 <span className="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4">
-                  0{idx + 1}
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
                 <h3 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6">
                   {proj.title}
@@ -145,12 +270,14 @@ const Project = () => {
                 </p>
 
                 <div className="flex items-center gap-4 flex-wrap">
-                  <a href={proj.link} target="_blank" rel="noopener noreferrer" className="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2">
-                    {proj.linkLabel}
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                    </svg>
-                  </a>
+                  {proj.link && (
+                    <a href={proj.link} target="_blank" rel="noopener noreferrer" className="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2">
+                      {proj.linkLabel}
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                      </svg>
+                    </a>
+                  )}
                   <a href={proj.github} target="_blank" rel="noopener noreferrer" className="cursor-pointer px-6 py-2.5 rounded-full border border-white/30 text-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors inline-flex items-center gap-2">
                     GitHub
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
