@@ -9,8 +9,8 @@ const projects = [
         SPORTS VISION PLATFORM
       </>
     ),
-    description: "I led a four-person team building FITZEN for web and mobile. Its on-device motion engine uses MediaPipe to track 33 body landmarks across 90 exercises. Athletes can count reps, check their form and replay each movement offline.",
-    image: "/assets/photos/group_project.jpg",
+    description: "I led a four-person team building this camera-based sports assessment platform for web and Android. My TypeScript motion engine uses MediaPipe to track 33 body landmarks on the device, count reps and check form across 90 exercises. Node.js, Supabase and PostgreSQL handle accounts and signed results, and more than 240 automated tests cover the project. It cleared the institute round of Smart India Hackathon 2025.",
+    image: "/assets/projects/fitzen.webp",
     github: "https://github.com/shivanjayb/Fitzen-AI-Sports-Talent-Assessment",
     link: "https://fitzen-ai.vercel.app/home",
     linkLabel: "Live Demo"
@@ -23,8 +23,8 @@ const projects = [
         DOCUMENT PARSER
       </>
     ),
-    description: "I built a parser that extracts financial terms from digital and scanned PDFs using OCR and language models. Reviewers can check each value against its source page, flag uncertain results and explore how different market scenarios affect the payout.",
-    image: "/assets/photos/project_discussion.jpg",
+    description: "I built a full-stack tool that turns digital and scanned term sheets into structured data using OCR and language models. Each field gets a confidence score and a source citation so reviewers can check it quickly. The app also explains the product in plain English, charts the payoff, answers questions about the document and exports to Excel. Built with FastAPI, Next.js, PostgreSQL and Docker.",
+    image: "/assets/projects/term-sheet-parser.webp",
     github: "https://github.com/shivanjayb/Project-Trade-Lifecycle-Event-Engine",
     link: "https://github.com/shivanjayb/Project-Trade-Lifecycle-Event-Engine#run-the-parser-with-docker",
     linkLabel: "Setup Guide"
@@ -37,8 +37,8 @@ const projects = [
         LIVE DASHBOARD
       </>
     ),
-    description: "Students in Nashik can submit skill profiles and find learning resources. I built dashboards that help colleges and employers compare skill gaps across sectors, using React and TypeScript with an Express API and Firebase.",
-    image: "/assets/photos/best_formal.jpg",
+    description: "A team project that maps the gap between local industry needs and student skills in Nashik. Students submit skill profiles and find learning resources, while colleges and employers compare skill gaps by sector on their own dashboards. Built with React, TypeScript, Express and Firebase.",
+    image: "/assets/projects/nashikskills.webp",
     github: "https://github.com/shivanjayb/nashikskills-live",
     link: "https://nashikskills-live.vercel.app/",
     linkLabel: "Live Demo"
@@ -51,8 +51,8 @@ const projects = [
         EVENT WEBSITE
       </>
     ),
-    description: "I founded TEDxKKWIEER and led more than 50 students across two editions for over 700 attendees. Our React microsite brings together speaker profiles, the event schedule, past talks and ticket registration.",
-    image: "/assets/photos/tedx_leader1.jpg",
+    description: "I founded TEDxKKWIEER, my institute’s first TEDx event. I led more than 50 students across two editions for over 700 attendees and grew sponsorship revenue by more than 125%. Our React site for the 2026 edition brings together the theme, speakers, schedule, past talks and ticket registration.",
+    image: "/assets/projects/tedxkkwieer.webp",
     github: "https://github.com/shivanjayb/tedx26",
     link: "https://tedxkkwieer.com/",
     linkLabel: "Event Website"
