@@ -12,21 +12,21 @@ const toolsSkills = ["TEDx Licensee", "NYMUN Head", "Git", "GitHub", "Docker", "
 
 const aboutWords = [
   { text: "Hey," }, { text: "I'm" },
-  { text: "Shivanjay.", className: "font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-[#ccff00]" },
+  { text: "Shivanjay.", className: "font-bold text-transparent bg-clip-text bg-gradient-to-r from-ink to-accent" },
   { text: "An" }, { text: "enthusiastic" }, { text: "AI" }, { text: "full-stack" }, { text: "developer" }, { text: "and" }, { text: "2-time" }, { text: "TEDx" }, { text: "Licensee" }, { text: "who" }, { text: "loves" }, { text: "to" }, { text: "build" }, { text: "state-of-the-art" }, { text: "web" }, { text: "and" }, { text: "computer" }, { text: "vision" }, { text: "applications." },
   { text: "I" }, { text: "love" }, { text: "turning" }, { text: "complex" }, { text: "concepts" }, { text: "into" }, { text: "scalable" }, { text: "products" }, { text: "using" }, { text: "tech" }, { text: "stack" }, { text: "like" },
-  { text: "React,", className: "text-white font-medium" },
-  { text: "FastAPI,", className: "text-white font-medium" },
-  { text: "Python,", className: "text-white font-medium" },
+  { text: "React,", className: "text-ink font-medium" },
+  { text: "FastAPI,", className: "text-ink font-medium" },
+  { text: "Python,", className: "text-ink font-medium" },
   { text: "and" }, { text: "artificial" }, { text: "intelligence" }, { text: "technologies." },
   { text: "I" }, { text: "always" }, { text: "strive" }, { text: "to" }, { text: "keep" }, { text: "my" }, { text: "code" }, { text: "clean" }, { text: "and" }, { text: "design" }, { text: "great" }, { text: "user" }, { text: "experience" }, { text: "along" }, { text: "with" }, { text: "learning" }, { text: "new" }, { text: "technologies" }, { text: "like" },
-  { text: "LLMs,", className: "text-white font-medium" },
-  { text: "LangChain,", className: "text-white font-medium" },
+  { text: "LLMs,", className: "text-ink font-medium" },
+  { text: "LangChain,", className: "text-ink font-medium" },
   { text: "and" },
-  { text: "MCP.", className: "text-[#ccff00] font-medium" }
+  { text: "MCP.", className: "text-accent font-medium" }
 ];
 
-const About = () => {
+const About = ({ theme }) => {
   const textRef = useRef(null);
   const introMobileRef = useRef(null);
   const introDesktopRef = useRef(null);
@@ -53,34 +53,39 @@ const About = () => {
         );
       }
     });
-
-    if (textRef.current) {
-      const words = textRef.current.querySelectorAll('.word');
-      gsap.fromTo(
-        words,
-        { color: '#52525b', opacity: 0.2 },
-        {
-          color: '#ffffff',
-          opacity: 1,
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: textRef.current,
-            start: 'top 85%',
-            end: 'bottom 50%',
-            scrub: true,
-          },
-        }
-      );
-    }
   }, []);
 
+  // Runs again when the theme changes, because the scroll animation sets the word colour.
+  useEffect(() => {
+    const words = textRef.current.querySelectorAll('.word');
+    const tween = gsap.fromTo(
+      words,
+      { color: theme === 'light' ? '#a1a1aa' : '#52525b', opacity: 0.2 },
+      {
+        color: theme === 'light' ? '#111111' : '#ffffff',
+        opacity: 1,
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: textRef.current,
+          start: 'top 85%',
+          end: 'bottom 50%',
+          scrub: true,
+        },
+      }
+    );
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, [theme]);
+
   return (
-    <section id="about" className="min-h-screen bg-[#050505] text-white pt-24 pb-0 px-6 md:px-16 flex flex-col justify-between relative overflow-hidden">
+    <section id="about" className="min-h-screen bg-page text-ink pt-24 pb-0 px-6 md:px-16 flex flex-col justify-between relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto w-full z-10">
 
         {/* Mobile Intro Text */}
-        <h2 ref={introMobileRef} className="lg:hidden text-center text-[18vw] md:text-[8rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl leading-none mb-8 md:mb-12">
+        <h2 ref={introMobileRef} className="lg:hidden text-center text-[18vw] md:text-[8rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-title-from via-title-via to-title-to drop-shadow-2xl light:drop-shadow-none leading-none mb-8 md:mb-12">
           Intro
         </h2>
 
@@ -89,7 +94,7 @@ const About = () => {
 
           {/* Left Column - Shivanjay's Full Vivid Color Photo 222 */}
           <div className="flex justify-center lg:justify-start pl-0 lg:pl-10">
-            <div className="group relative bg-[#111] p-3 md:p-3.5 rounded-3xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.8)] hover:border-[#ccff00]/50 transition-all duration-500 transform hover:-rotate-1 hover:scale-[1.02]">
+            <div className="group relative bg-surface p-3 md:p-3.5 rounded-3xl border border-ink/15 shadow-[0_20px_50px_rgba(0,0,0,0.8)] light:shadow-xl hover:border-[#ccff00]/50 transition-all duration-500 transform hover:-rotate-1 hover:scale-[1.02]">
               
               {/* Image Container in Vivid Full Color */}
               <div className="relative w-64 sm:w-72 md:w-80 lg:w-84 aspect-[3/4] overflow-hidden rounded-2xl bg-black border border-white/10">
@@ -121,13 +126,13 @@ const About = () => {
           {/* Right Column - Slightly Reduced Intro Text Card Aligned to Photo */}
           <div className="flex flex-col justify-center space-y-6 z-10 w-full px-2 md:px-0">
             {/* Desktop Intro Text */}
-            <h2 ref={introDesktopRef} className="hidden lg:block text-[9rem] xl:text-[10rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl leading-none">
+            <h2 ref={introDesktopRef} className="hidden lg:block text-[9rem] xl:text-[10rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-title-from via-title-via to-title-to drop-shadow-2xl light:drop-shadow-none leading-none">
               Intro
             </h2>
             
             {/* Adjusted Text Container Card */}
-            <div className="relative bg-white/5 backdrop-blur-md p-5 sm:p-6 md:p-8 rounded-3xl border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-white/[0.07] transition-colors duration-300 text-center lg:text-left">
-              <p ref={textRef} className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed font-light">
+            <div className="relative bg-card backdrop-blur-md p-5 sm:p-6 md:p-8 rounded-3xl border border-ink/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-card-hover transition-colors duration-300 text-center lg:text-left">
+              <p ref={textRef} className="text-soft text-sm sm:text-base md:text-lg leading-relaxed font-light">
                 {aboutWords.map((wordObj, index) => (
                   <React.Fragment key={index}>
                     <span className={`word ${wordObj.className || ''}`}>
@@ -144,14 +149,14 @@ const About = () => {
       </div>
 
       {/* Scrolling Skills Marquee */}
-      <div className="flex flex-col border-t border-white/5 bg-[#030303] py-4 mt-16 -mx-6 md:-mx-16">
+      <div className="flex flex-col border-t border-ink/5 bg-strip py-4 mt-16 -mx-6 md:-mx-16">
         {/* First Row */}
         <div className="flex overflow-hidden whitespace-nowrap mb-2">
           <div className="flex animate-marquee w-max">
             {[...frontendSkills, ...frontendSkills, ...frontendSkills, ...frontendSkills].map((item, i) => (
               <div key={`front-${i}`} className="flex items-center">
-                <span className="text-gray-400 font-medium tracking-widest px-4 md:px-8 text-sm md:text-lg">{item}</span>
-                <span className="text-[#ccff00] font-bold px-2 md:px-4">.</span>
+                <span className="text-muted font-medium tracking-widest px-4 md:px-8 text-sm md:text-lg">{item}</span>
+                <span className="text-accent font-bold px-2 md:px-4">.</span>
               </div>
             ))}
           </div>
@@ -161,8 +166,8 @@ const About = () => {
           <div className="flex animate-marquee-reverse w-max">
             {[...backendSkills, ...backendSkills, ...backendSkills, ...backendSkills].map((item, i) => (
               <div key={`back-${i}`} className="flex items-center">
-                <span className="text-gray-400 font-medium tracking-widest px-4 md:px-8 text-sm md:text-lg">{item}</span>
-                <span className="text-[#ccff00] font-bold px-2 md:px-4">.</span>
+                <span className="text-muted font-medium tracking-widest px-4 md:px-8 text-sm md:text-lg">{item}</span>
+                <span className="text-accent font-bold px-2 md:px-4">.</span>
               </div>
             ))}
           </div>
@@ -172,8 +177,8 @@ const About = () => {
           <div className="flex animate-marquee w-max">
             {[...aiSkills, ...aiSkills, ...aiSkills, ...aiSkills].map((item, i) => (
               <div key={`ai-${i}`} className="flex items-center">
-                <span className="text-gray-400 font-medium tracking-widest px-4 md:px-8 text-sm md:text-lg">{item}</span>
-                <span className="text-[#ccff00] font-bold px-2 md:px-4">.</span>
+                <span className="text-muted font-medium tracking-widest px-4 md:px-8 text-sm md:text-lg">{item}</span>
+                <span className="text-accent font-bold px-2 md:px-4">.</span>
               </div>
             ))}
           </div>
@@ -183,8 +188,8 @@ const About = () => {
           <div className="flex animate-marquee-reverse w-max">
             {[...toolsSkills, ...toolsSkills, ...toolsSkills, ...toolsSkills].map((item, i) => (
               <div key={`tools-${i}`} className="flex items-center">
-                <span className="text-gray-400 font-medium tracking-widest px-4 md:px-8 text-sm md:text-lg">{item}</span>
-                <span className="text-[#ccff00] font-bold px-2 md:px-4">.</span>
+                <span className="text-muted font-medium tracking-widest px-4 md:px-8 text-sm md:text-lg">{item}</span>
+                <span className="text-accent font-bold px-2 md:px-4">.</span>
               </div>
             ))}
           </div>

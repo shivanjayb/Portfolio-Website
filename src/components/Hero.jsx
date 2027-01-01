@@ -104,9 +104,9 @@ const Hero = ({ onPreloadComplete }) => {
     <section
       id="home"
       className="relative min-h-screen flex items-end justify-center bg-cover bg-center bg-no-repeat overflow-hidden"
-      style={{ background: 'radial-gradient(circle, #222222 0%, #000000 80%)' }}
+      style={{ background: 'radial-gradient(circle, var(--hero-center) 0%, var(--hero-edge) 80%)' }}
     >
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
+      <div className="absolute inset-0 bg-hero-veil backdrop-blur-[2px]"></div>
 
       <div
         ref={containerRef}
@@ -114,24 +114,24 @@ const Hero = ({ onPreloadComplete }) => {
       >
         <h1
           ref={textRef}
-          className="text-[16vw] md:text-[10rem] lg:text-[14rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl pr-4 md:pr-8 leading-none uppercase"
+          className="text-[16vw] md:text-[10rem] lg:text-[14rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-title-from via-title-via to-title-to drop-shadow-2xl light:drop-shadow-none pr-4 md:pr-8 leading-none uppercase"
         >
           {text}
         </h1>
 
         <p
           ref={subtitleRef}
-          className="absolute -bottom-8 left-1/2 -translate-x-1/2 md:translate-x-0 md:-bottom-12 md:left-8 text-white text-base md:text-2xl lg:text-4xl drop-shadow-md z-10 opacity-0 w-max"
+          className="absolute -bottom-8 left-1/2 -translate-x-1/2 md:translate-x-0 md:-bottom-12 md:left-8 text-ink text-base md:text-2xl lg:text-4xl drop-shadow-md light:drop-shadow-none z-10 opacity-0 w-max"
         >
-          <span className="font-bold">AI & Full-Stack</span> <span className="font-light italic text-gray-300">Developer</span>
+          <span className="font-bold">AI & Full-Stack</span> <span className="font-light italic text-soft">Developer</span>
         </p>
 
         <div
           ref={buttonsRef}
           className="absolute -bottom-20 left-1/2 -translate-x-1/2 md:translate-x-0 md:-bottom-12 md:left-auto md:right-20 flex items-center gap-2 md:gap-4 pointer-events-auto z-10 opacity-0 w-max"
         >
-          <a href="#contact" className="group w-8 h-8 md:w-12 md:h-12 rounded-full border border-gray-400/30 flex items-center justify-center backdrop-blur-md bg-black/20 hover:bg-[#ccff00] hover:text-black hover:border-[#ccff00] transition-all duration-300 cursor-pointer">
-            <svg className="w-3 h-3 md:w-4 md:h-4 text-gray-300 group-hover:text-black transition-transform duration-300 group-hover:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <a href="#contact" className="group w-8 h-8 md:w-12 md:h-12 rounded-full border border-gray-400/30 flex items-center justify-center backdrop-blur-md bg-page/20 hover:bg-[#ccff00] hover:text-black hover:border-[#ccff00] transition-all duration-300 cursor-pointer">
+            <svg className="w-3 h-3 md:w-4 md:h-4 text-soft group-hover:text-black transition-transform duration-300 group-hover:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 7L7 17M7 17H16M7 17V8" />
             </svg>
           </a>
@@ -144,12 +144,12 @@ const Hero = ({ onPreloadComplete }) => {
 
       <div
         ref={imageRef}
-        className="relative z-10 text-center text-white flex flex-col items-center w-full pointer-events-none translate-y-[100vh]"
+        className="relative z-10 text-center text-ink flex flex-col items-center w-full pointer-events-none translate-y-[100vh]"
       >
         <img
           src={centerImage}
           alt="Shivanjay P. Bajpai"
-          className="w-full max-w-lg md:max-w-xl lg:max-w-2xl max-h-[75vh] md:max-h-[82vh] object-contain drop-shadow-[0_25px_60px_rgba(0,0,0,0.7)]"
+          className="w-full max-w-lg md:max-w-xl lg:max-w-2xl max-h-[75vh] md:max-h-[82vh] object-contain drop-shadow-[0_25px_60px_rgba(0,0,0,0.7)] light:drop-shadow-xl"
         />
       </div>
     </section>
