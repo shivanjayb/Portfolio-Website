@@ -112,7 +112,9 @@ const projects = [
     imageAlt: "Clothesly on three phones: today’s outfit on a 3D model for 52° and light rain, a wardrobe of shirts on a rail, and a page of looks to try",
     secondImage: "/assets/projects/clothesly-more.webp",
     secondImageAlt: "Clothesly on four phones: clothes found in photos, the 3D model’s body shapes, the hourly and daily forecast, and the reasons for today’s outfit",
-    github: "https://github.com/shivanjayb/Clothesly"
+    github: "https://github.com/shivanjayb/Clothesly",
+    link: "https://github.com/shivanjayb/Clothesly/releases/latest/download/clothesly.apk",
+    linkLabel: "Download APK"
   },
   {
     name: 'BNPL CREDIT SCORING API',
