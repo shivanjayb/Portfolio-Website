@@ -1,162 +1,213 @@
-import { useRef, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Maximize2, Play, X } from 'lucide-react';
-import { github } from '../profile';
+import React, { useState } from 'react';
+import { ExternalLink, Github, Sparkles, Layers, Play, CheckCircle2, FileText, Activity, Brain } from 'lucide-react';
 
-const fitzen = 'Fitzen-AI-Sports-Talent-Assessment';
-const trade = 'Project-Trade-Lifecycle-Event-Engine';
-const photos = [
-  ['01-FITZEN', 'FITZEN dashboard with weekly training activity and a squat replay'],
-  ['03-Replay', 'Squat replay with the third rep flagged on a knee-angle graph'],
-  ['02-Training', 'Exercise library and weekly training reports'],
-  ['04-Health', 'Recovery estimate and water intake on the health timeline'],
-];
+const Projects = () => {
+  const [activeFilter, setActiveFilter] = useState('All');
 
-const webProjects = [
-  {
-    name: 'NashikSkills Live',
-    repo: 'nashikskills-live',
-    live: 'https://nashikskills-live.vercel.app/',
-    screenshot: 'nashik',
-    alt: 'NashikSkills home page comparing gaps in local industry skills',
-    stack: 'React · TypeScript · Express · Firebase',
-    description: 'Students submit skill profiles and find learning resources. The Express API aggregates submissions from Firestore so colleges and employers can compare local skill gaps by sector.',
-  },
-  {
-    name: 'FreshMart',
-    repo: 'FreshMart-Modern-Grocery-E-Commerce-Platform',
-    live: 'https://freshmart-one-lac.vercel.app/',
-    screenshot: 'freshmart',
-    alt: 'FreshMart product catalog with grocery filters and shopping cart controls',
-    stack: 'Next.js · React · Prisma · SQLite',
-    description: 'Shoppers filter groceries, change quantities and track orders. The cart stays in the browser while Next.js routes handle checkout and store orders, reviews and accounts through Prisma.',
-  },
-];
+  const projects = [
+    {
+      id: 'fitzen',
+      title: 'FITZEN – Verified Remote Sports Fitness Assessment',
+      category: 'AI & Computer Vision',
+      timeline: 'July 2026 – Present',
+      subtitle: 'Computer Vision & Physics Anti-Tamper Platform',
+      description: 'Building a full-stack computer vision platform measuring athletic performance from video using TensorFlow pose estimation and React. Features a novel physics-based fraud-detection algorithm for codec-independent video tamper detection.',
+      highlights: [
+        'TensorFlow pose estimation measuring joint angles & movement speed',
+        'Codec-independent video tamper detection algorithm based on motion physics',
+        'Architected from 61 research papers & 38 patents for production scalability',
+        'PostgreSQL schema designed to resolve deployment-blocking licensing conflicts'
+      ],
+      tags: ['TensorFlow', 'React', 'PostgreSQL', 'Computer Vision', 'Physics Engine', 'Python'],
+      github: 'https://github.com/shivanjayb',
+      live: '#',
+      icon: Activity,
+      gradient: 'from-amber-600 to-amber-700'
+    },
+    {
+      id: 'term-sheet',
+      title: 'Structured Product Term Sheet Parser & Explainer',
+      category: 'LLM & RAG',
+      timeline: 'Jan 2026 – July 2026',
+      subtitle: 'LLM, OCR & RAG Document Intelligence System',
+      description: 'Developed a full-stack application to extract structured product data from complex financial PDFs using LLMs and OCR with RAG-based document chat and confidence scoring.',
+      highlights: [
+        'RAG-based document chat with interactive context reference',
+        'Scalable FastAPI, React/Next.js, PostgreSQL, and Docker architecture',
+        'AI summaries, confidence scoring, and JSON/CSV/Excel export pipeline',
+        'Automated table & text extraction handling non-standard PDF formats'
+      ],
+      tags: ['FastAPI', 'React / Next.js', 'PostgreSQL', 'Docker', 'RAG', 'LLMs', 'OCR'],
+      github: 'https://github.com/shivanjayb',
+      live: '#',
+      icon: FileText,
+      gradient: 'from-[#1a1917] to-stone-900'
+    },
+    {
+      id: 'nashik-skills',
+      title: 'Nashik Skills Live: AI Skill Intelligence Platform',
+      category: 'Full Stack',
+      timeline: 'March 2026',
+      subtitle: 'AI Employability & Internship Matching Engine',
+      description: 'AI-powered platform for student profiling, skill-gap analysis, and internship/job matching with automated interview evaluations and analytics dashboards.',
+      highlights: [
+        'AI-driven student profiling and automated skill-gap analysis engine',
+        'Backend workflows for automated interview evaluation & recommendation',
+        'Real-time analytics dashboards for tracking placement readiness',
+        'Scaled system design supporting multi-tenant institutional onboarding'
+      ],
+      tags: ['React', 'Node.js', 'Express', 'AI Matching', 'MongoDB', 'Analytics'],
+      github: 'https://github.com/shivanjayb',
+      live: '#',
+      icon: Brain,
+      gradient: 'from-stone-700 to-stone-900'
+    }
+  ];
 
-const systems = [
-  {
-    name: 'Trade Lifecycle Event Engine',
-    repo: trade + '/tree/main/trade-lifecycle-engine',
-    preview: 'https://tlee-trade-engine.vercel.app/',
-    stack: 'FastAPI · PostgreSQL · Celery · Redis',
-    description: 'Built a simulator that checks daily prices for coupon payments, barrier breaches and early redemptions. A database constraint prevents repeat jobs from recording the same trade event twice.',
-  },
-  {
-    name: 'Company Brain',
-    repo: 'company-brain',
-    preview: 'https://company-brain-black.vercel.app/',
-    stack: 'FastAPI · LangGraph · ChromaDB · React',
-    description: 'Built a hackathon assistant that searches GitHub, Slack, Notion and PDFs. It routes questions by department, cites the source of each answer and logs questions the documents can’t resolve.',
-  },
-  {
-    name: 'Term Sheet Parser & Client Explainer',
-    repo: trade,
-    stack: 'Python · OCR · Pydantic · RAG',
-    description: 'Extracts terms from scanned and digital financial PDFs. Each field links to a page and source snippet so reviewers can check uncertain values before exploring payoff scenarios.',
-  },
-  {
-    name: 'BNPL Credit Decision API',
-    repo: 'BNPL-Credit-Scoring',
-    stack: 'FastAPI · Redis · scikit-learn',
-    description: 'Separated feature processing, risk scoring and approval rules in a buy now, pay later prototype. In a local load test at about 540 requests per second, 99% of requests finished within 53 ms.',
-  },
-];
+  const filterCategories = ['All', 'AI & Computer Vision', 'LLM & RAG', 'Full Stack'];
 
-function ProjectLinks({ name, live, preview, repo }) {
+  const filteredProjects = activeFilter === 'All'
+    ? projects
+    : projects.filter(p => p.category === activeFilter);
+
   return (
-    <div className="flex gap-3 flex-wrap items-center">
-      {live && <a className="button primary" aria-label={name + ' live demo'} href={live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight /></a>}
-      <a className="button" aria-label={name + ' on GitHub'} href={github + '/' + repo} target="_blank" rel="noreferrer"><Github /> GitHub</a>
-      {preview && <a className="text-link px-2 py-3" aria-label={name + ' UI preview'} href={preview} target="_blank" rel="noreferrer">UI preview <ArrowUpRight /></a>}
-    </div>
-  );
-}
+    <section id="projects" className="bg-[#f7f4ef] py-32 px-6 md:px-12 w-full relative overflow-hidden border-t border-[#e8e4dc] font-sans">
+      
+      <div className="max-w-7xl mx-auto relative z-10">
 
-function FitzenGallery() {
-  const dialog = useRef(null);
-  const [current, setCurrent] = useState(0);
-  const [file, alt] = photos[current];
-  const move = step => setCurrent(i => (i + step + photos.length) % photos.length);
-  return (
-    <div>
-      <div className="grid grid-cols-2 gap-2">
-        {photos.slice(0, 2).map(([image, description], index) => (
-          <button className="group relative rounded-xl overflow-hidden" key={image} aria-label={'Enlarge ' + description}
-            onClick={() => { setCurrent(index); dialog.current.showModal(); }}>
-            <img className="w-full" width="960" height="1200" src={'/assets/projects/' + image + '.webp'} alt={description} loading="lazy" />
-            <span className="absolute right-2 bottom-2 p-2 bg-black/70 rounded-full group-hover:text-[#ccff00]"><Maximize2 size={15} /></span>
-          </button>
-        ))}
-      </div>
-      <div className="flex justify-between items-center text-xs text-zinc-400 mt-2 gap-3">
-        <span>Product mockups with sample data</span>
-        <button className="text-link py-3 shrink-0" onClick={() => { setCurrent(0); dialog.current.showModal(); }}>View all 4 <ArrowUpRight /></button>
-      </div>
-      <dialog ref={dialog} className="gallery" aria-label="FITZEN product gallery" onKeyDown={event => {
-        if (event.key === 'ArrowLeft') move(-1);
-        if (event.key === 'ArrowRight') move(1);
-      }}>
-        <div className="flex justify-between items-center mb-2">
-          <span className="eyebrow">FITZEN · {current + 1} / {photos.length}</span>
-          <button className="p-3" aria-label="Close gallery" onClick={() => dialog.current.close()}><X /></button>
-        </div>
-        <img className="mx-auto max-h-[65dvh] rounded-lg object-contain" width="960" height="1200" src={'/assets/projects/' + file + '.webp'} alt={alt} loading="lazy" />
-        <div className="flex gap-2 items-center justify-between mt-3 text-center text-sm">
-          <button className="p-3" aria-label="Previous image" onClick={() => move(-1)}><ChevronLeft /></button>
-          <span aria-live="polite">{alt}</span>
-          <button className="p-3" aria-label="Next image" onClick={() => move(1)}><ChevronRight /></button>
-        </div>
-      </dialog>
-    </div>
-  );
-}
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div data-aos="fade-right">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-mono font-bold uppercase tracking-widest text-amber-900 mb-4">
+              <Sparkles className="w-3.5 h-3.5 text-amber-700" /> Selected Works
+            </div>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#1a1917] tracking-tight">
+              Featured Systems & Applications
+            </h2>
+          </div>
 
-export default function Projects() {
-  return (
-    <section id="project" className="section wrap">
-      <div className="flex items-baseline justify-between gap-4 flex-wrap mb-10">
-        <h2 style={{ marginBottom: 0 }}>Selected <em>projects</em></h2>
-        <a className="text-link" href={github + '?tab=repositories'} target="_blank" rel="noreferrer">All repositories <ArrowUpRight /></a>
-      </div>
-      <article id="fitzen" className="grid lg:grid-cols-2 items-center gap-6 lg:gap-16">
-        <FitzenGallery />
-        <div>
-          <p className="eyebrow">Lead developer · Team of four</p>
-          <h3>FITZEN</h3>
-          <p>In the sample workout, two of three squats hit the target. Replay the third rep and follow the knee-angle graph to see where it fell short.</p>
-          <p className="mt-3">I built the motion engine for our final-year project. It tracks 33 body landmarks on the device and uses shared TypeScript rules for 90 exercises across the web and Android apps.</p>
-          <p className="stack">TypeScript · MediaPipe · Kotlin · React · PostgreSQL</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <ProjectLinks name="FITZEN" repo={fitzen} live="https://fitzen-ai.vercel.app/home" />
-            <a className="text-link py-2" href={github + '/' + fitzen + '#watch-the-60-second-android-demo'} target="_blank" rel="noreferrer"><Play /> 60s demo video</a>
+          {/* Category Filter Tabs */}
+          <div data-aos="fade-left" className="flex flex-wrap gap-2 bg-white p-1.5 rounded-full border border-[#e8e4dc] shadow-sm self-start md:self-auto">
+            {filterCategories.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setActiveFilter(cat)}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 ${
+                  activeFilter === cat
+                    ? 'bg-[#1a1917] text-white shadow-md'
+                    : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         </div>
-      </article>
 
-      <div className="grid md:grid-cols-2 gap-12 md:gap-9 mt-16">
-        {webProjects.map(project => (
-          <article key={project.repo} className="flex flex-col items-start">
-            <img className="rounded-xl border border-white/10 mb-4" src={'/assets/projects/' + project.screenshot + '.webp'} width="1360" height="850" alt={project.alt} loading="lazy" />
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <p className="stack grow">{project.stack}</p>
-            <ProjectLinks {...project} />
-          </article>
-        ))}
-      </div>
+        {/* Projects Cards Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {filteredProjects.map((project, index) => {
+            const IconComponent = project.icon;
+            return (
+              <div
+                key={project.id}
+                data-aos="fade-up"
+                data-aos-delay={index * 150}
+                className="group relative bg-white border border-[#e8e4dc] rounded-3xl overflow-hidden hover:border-amber-500/50 transition-all duration-500 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl flex flex-col justify-between"
+              >
+                {/* Top Media Header Area */}
+                <div>
+                  <div className={`w-full h-48 bg-gradient-to-br ${project.gradient} p-6 relative flex flex-col justify-between overflow-hidden border-b border-[#e8e4dc]`}>
+                    <div className="absolute inset-0 bg-black/10 backdrop-blur-[1px]" />
+                    
+                    {/* Top Badges */}
+                    <div className="relative z-10 flex justify-between items-center">
+                      <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-stone-900 text-[11px] font-mono font-bold border border-white/40 shadow-sm">
+                        {project.category}
+                      </span>
+                      <span className="text-[11px] font-mono text-white/90 font-bold bg-black/30 px-2.5 py-1 rounded-md border border-white/10">
+                        {project.timeline}
+                      </span>
+                    </div>
 
-      <div className="mt-18">
-        <h2>Backend <em>& applied AI</em></h2>
-        {systems.map(project => (
-          <article key={project.repo} className="system">
-            <div>
-              <h3>{project.name}</h3>
-              <p className="stack">{project.stack}</p>
-            </div>
-            <p>{project.description}</p>
-            <ProjectLinks {...project} />
-          </article>
-        ))}
+                    {/* Center Icon Graphic */}
+                    <div className="relative z-10 flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-2xl bg-white/90 backdrop-blur-md flex items-center justify-center text-stone-900 border border-white/40 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <IconComponent className="w-6 h-6 text-amber-700" />
+                      </div>
+                      <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">System Architecture</span>
+                    </div>
+                  </div>
+
+                  {/* Body Content */}
+                  <div className="p-6 md:p-8">
+                    <h3 className="text-xl md:text-2xl font-black text-[#1a1917] mb-2 group-hover:text-amber-700 transition-colors leading-snug">
+                      {project.title}
+                    </h3>
+                    
+                    <p className="text-xs font-mono text-amber-800 mb-4 font-bold">
+                      {project.subtitle}
+                    </p>
+
+                    <p className="text-stone-600 text-sm leading-relaxed mb-6">
+                      {project.description}
+                    </p>
+
+                    {/* Highlights Bullet List */}
+                    <div className="space-y-2 mb-6">
+                      {project.highlights.map((item, i) => (
+                        <div key={i} className="flex items-start gap-2 text-xs text-stone-700">
+                          <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Footer Tags & Links */}
+                <div className="p-6 md:p-8 pt-0">
+                  {/* Tech Tags */}
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {project.tags.map(tag => (
+                      <span key={tag} className="px-2.5 py-1 rounded-md bg-stone-100 text-[11px] font-mono font-semibold text-stone-700 border border-stone-200">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Action Links */}
+                  <div className="flex items-center justify-between pt-4 border-t border-stone-100">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-2 text-xs font-bold text-stone-700 hover:text-[#1a1917] transition-colors"
+                    >
+                      <Github className="w-4 h-4 text-amber-700" />
+                      <span>Source Repo</span>
+                    </a>
+
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1a1917] text-white hover:bg-amber-600 text-xs font-extrabold transition-all duration-300 shadow-sm"
+                    >
+                      <span>Details</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   );
-}
+};
+
+export default Projects;
