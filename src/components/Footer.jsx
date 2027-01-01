@@ -30,8 +30,8 @@ const Footer = () => {
             <div className="flex flex-wrap gap-6 text-sm text-gray-300 mt-4">
               <a href="#home" className="hover:text-[#ccff00] transition-colors">Home</a>
               <a href="#about" className="hover:text-[#ccff00] transition-colors">About</a>
-              <a href="#service" className="hover:text-[#ccff00] transition-colors">Services</a>
               <a href="#project" className="hover:text-[#ccff00] transition-colors">Projects</a>
+              <a href="#service" className="hover:text-[#ccff00] transition-colors">Services</a>
             </div>
           </div>
 
