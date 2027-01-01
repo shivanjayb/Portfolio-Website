@@ -1,19 +1,16 @@
-# Shivanjay Bajpai | Engineering Portfolio
+# Shivanjay Bajpai | Engineering portfolio
 
-A personal portfolio that gives recruiters and collaborators a concise view of Shivanjay Bajpai’s engineering projects, experience, services and contact options.
+[Open the portfolio](https://shivanjaypbajpai.vercel.app/) · [Download the résumé](https://shivanjaypbajpai.vercel.app/Shivanjay-Bajpai-Resume.pdf)
 
-**[Open the website](https://shivanjaypbajpai.vercel.app/)**
+A single-page React and Vite site featuring FITZEN, six additional software projects, engineering experience, TEDx leadership and contact links.
 
-## How it works
+## Development
 
-A React and Vite frontend organizes the portfolio into independent sections. The [components directory](src/components) contains the landing, about, experience, projects, gallery, services and contact modules. Vite builds the frontend as deployable static assets.
+Run `npm ci` and `npm run dev` to start the local server. Run `npm run build` and `npm run preview` to check the production bundle.
 
-## Run and build locally
+## Content
 
-Install Node.js and npm, then run:
-```bash
-npm ci
-npm run dev
-```
-
-Use `npm run build` to create the production bundle and `npm run preview` to preview the build locally.
+- [Projects](src/components/Projects.jsx) contains the gallery, descriptions and links. Use `live` for working demos and `preview` for frontend previews. Leave both out for projects that run locally. The parser and trade engine share a repository.
+- [Project images](public/assets/projects) include FITZEN presentation mockups with sample readings and screenshots of the FreshMart and NashikSkills websites.
+- [Experience](src/components/Experience.jsx) contains education, leadership and skills. [Profile](src/profile.js) holds shared links and the résumé path.
+- The email link opens the visitor’s mail app. The portfolio does not collect or store form submissions.

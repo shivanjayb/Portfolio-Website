@@ -1,79 +1,165 @@
 @import "tailwindcss";
 
-/* Hide scrollbar globally but allow scrolling */
-::-webkit-scrollbar {
-  display: none;
+:root {
+  color-scheme: dark;
+  --lime: #ccff00;
+  font-family: Inter, Arial, sans-serif;
+  color: #fafafa;
+  background: #090a0a;
+  scroll-padding-top: 84px;
 }
-
-html,
-body {
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
-  scroll-behavior: smooth;
-  background-color: #050505;
-  color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  margin: 0;
-  padding: 0;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button { transition: color .2s, background .2s, border-color .2s; }
 }
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+::selection { background: var(--lime); color: black; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+button { cursor: pointer; }
+a:hover, button:hover, .accent { color: var(--lime); }
+.wrap { width: min(87%, 1200px); margin-inline: auto; }
+.button, .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .52rem;
+  font-weight: 600;
+  font-size: 14px;
 }
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
+.button {
+  padding: 0 21px;
+  min-height: 46px;
+  border: 1px solid #ffffff45;
+  border-radius: 40px;
 }
-
-.animate-marquee-slow {
-  animation: marquee 40s linear infinite;
+.button.compact { min-height: 40px; padding-inline: 18px; }
+.button:hover { border-color: currentColor; }
+.primary { background: var(--lime); color: #090a0a; border-color: transparent; }
+.primary:hover { background: #e0ff65; color: #090a0a; }
+.button svg, .text-link svg { width: 16px; height: 16px; }
+.eyebrow {
+  color: var(--lime);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .14em;
 }
-
-.animate-marquee-slow-reverse {
-  animation: marquee 40s linear infinite reverse;
+.hero {
+  position: relative;
+  padding-block: clamp(60px, 6vw, 96px);
 }
-
-.animate-marquee-reverse {
-  animation: marquee 30s linear infinite reverse;
+.display {
+  margin: 26px 0;
+  font-size: clamp(80px, 9.25vw, 138px);
+  font-weight: 800;
+  line-height: .89;
+  letter-spacing: -.067em;
 }
-
-@keyframes enter-bottom-right {
-  0% {
-    clip-path: inset(100% 0 0 100%);
-    opacity: 0;
-  }
-  100% {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-  }
+em {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: -.055em;
+  font-weight: 400;
 }
-
-.animate-enter-br {
-  animation: enter-bottom-right 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+.hero-copy { width: min(46%, 520px); font-size: clamp(16px, 1.35vw, 20px); line-height: 1.6; color: #c3c5c6; }
+.portrait {
+  position: absolute;
+  inset: 0 -6% 0 auto;
+  width: 64%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 58% 54%, #303332 0%, #191b1a 37%, transparent 70%);
 }
-
-@keyframes waterFill {
-  0% {
-    background-position: 0% 0%;
-  }
-  100% {
-    background-position: 0% 100%;
-  }
+.portrait img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  max-height: 97%;
+  object-fit: contain;
+  object-position: bottom right;
+  mask-image: linear-gradient(to bottom, black 83%, transparent);
 }
-
-.animate-water-fill {
-  background: linear-gradient(to top, #ccff00 50%, transparent 50%);
-  background-size: 100% 200%;
-  background-position: 0% 0%;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-  animation: waterFill 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+.orbit {
+  position: absolute;
+  width: 71%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffffff24;
+  top: 49%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 36px #ffffff03, 0 0 0 37px #ffffff09;
+}
+.orbit::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lime);
+  left: calc(14.645% - 5px);
+  top: calc(14.645% - 5px);
+}
+.section {
+  padding-block: clamp(54px, 6vw, 90px);
+  border-top: 1px solid #ffffff26;
+}
+h2 {
+  font-size: clamp(40px, 5.25vw, 80px);
+  font-weight: 750;
+  letter-spacing: -.055em;
+  line-height: 1.04;
+  margin-bottom: clamp(32px, 3.5vw, 54px);
+}
+h2 em { color: #d5d6d6; }
+h3 {
+  font-size: clamp(24px, 2.2vw, 36px);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.14;
+  margin: 14px 0;
+  text-wrap: balance;
+}
+article :where(p) { color: #bfc0c4; line-height: 1.7; }
+#fitzen h3 { font-size: clamp(48px, 5vw, 64px); font-weight: 800; }
+article p.stack { font-size: 14px; color: #eaebec; font-weight: 500; margin: 16px 0 24px; }
+.system {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 250px;
+  gap: 3%;
+  align-items: center;
+  border-top: 1px solid #ffffff21;
+  padding-block: 34px;
+}
+.system h3 { font-size: 24px; margin: 0; }
+.system p.stack { margin: 10px 0 0; font-size: 13px; }
+.system > p { font-size: 15px; }
+.gallery {
+  background: #111212;
+  color: white;
+  padding: 10px 16px 18px;
+  width: min(96vw, 570px);
+  border: 1px solid #ffffff22;
+  border-radius: 18px;
+  margin: auto;
+}
+.gallery::backdrop { background: #000d; }
+html:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 1100px) {
+  .system { grid-template-columns: 1fr 1.2fr; gap: 18px 30px; }
+  .system > div:last-child { grid-column: 2; }
+  .portrait { right: -7%; width: 68%; }
+  .orbit { top: 58%; }
+}
+@media (max-width: 767px) {
+  .hero { padding: 46px 0 0; }
+  .display { font-size: min(18vw, 100px); margin: 20px 0; }
+  .hero-copy { width: 100%; max-width: 480px; }
+  .portrait { position: relative; inset: auto; margin: 15px auto 0; width: 100%; max-width: 415px; aspect-ratio: 1.22; }
+  .portrait img { right: 3%; }
+  .orbit { top: 53%; left: 51%; }
+  .eyebrow { font-size: clamp(9px, 2.7vw, 11px); }
+  .system { grid-template-columns: 1fr; gap: 14px; }
+  .system > div:last-child { grid-column: auto; }
+  .button, .button.compact { padding-inline: 14px; font-size: 13px; }
+  .text-link { font-size: 13px; }
+  .wrap { width: 89%; }
+  #about img { max-height: 390px; }
 }
