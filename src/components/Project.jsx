@@ -51,7 +51,7 @@ const projects = [
         EVENT WEBSITE
       </>
     ),
-    description: "I founded TEDxKKWIEER, my institute’s first TEDx event. I led more than 50 students across two editions for over 700 attendees and grew sponsorship revenue by more than 125%. Our React site for the 2026 edition brings together the theme, speakers, schedule, past talks and ticket registration.",
+    description: "I founded TEDxKKWIEER, my institute’s first TEDx event. I led more than 50 students across two editions for over 700 attendees and grew sponsorship revenue by more than 125%. Our event website brings together the speakers, talks, performances, partners and photo gallery from the 2025 and 2026 editions.",
     image: "/assets/projects/tedxkkwieer.webp",
     github: "https://github.com/shivanjayb/tedx26",
     link: "https://tedxkkwieer.com/",
