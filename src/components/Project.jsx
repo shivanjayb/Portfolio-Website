@@ -93,8 +93,11 @@ const projects = [
         WARDROBE APP
       </>
     ),
-    description: "I built a Flutter app that picks an outfit from the clothes you own. It reads the local forecast and adjusts for your style, the occasion and how easily you feel the cold, then explains each choice. Supabase handles accounts and saved wardrobes.",
+    description: "I built a Flutter app that picks an outfit from the clothes you own and shows it on a 3D model you can turn around. It reads the local forecast and adjusts for your style, the occasion and how easily you feel the cold, then explains each choice. You can add clothes by photographing them, and your wardrobe still opens offline. Supabase handles accounts and saved wardrobes.",
     image: "/assets/projects/clothesly.webp",
+    imageAlt: "Clothesly on three phones: today’s outfit on a 3D model for 52° and light rain, a wardrobe of shirts on a rail, and a page of looks to try",
+    secondImage: "/assets/projects/clothesly-more.webp",
+    secondImageAlt: "Clothesly on four phones: clothes found in photos, the 3D model’s body shapes, the hourly and daily forecast, and the reasons for today’s outfit",
     github: "https://github.com/shivanjayb/Clothesly"
   },
   {
@@ -212,13 +215,20 @@ const Project = () => {
             <div key={proj.name} className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center justify-between gap-12 lg:gap-16 w-full group`}>
 
               {/* Image Side */}
-              <div className="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-surface rounded-sm">
-                <img
-                  src={proj.image}
-                  alt={proj.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
-                />
+              <div className="w-full lg:w-6/12 flex flex-col gap-4">
+                {[
+                  { src: proj.image, alt: proj.imageAlt || proj.name },
+                  proj.secondImage && { src: proj.secondImage, alt: proj.secondImageAlt }
+                ].filter(Boolean).map((image) => (
+                  <div key={image.src} className="w-full overflow-hidden relative aspect-[16/10] bg-surface rounded-sm">
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                    />
+                  </div>
+                ))}
               </div>
 
               {/* Text Side */}
