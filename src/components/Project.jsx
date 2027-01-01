@@ -16,6 +16,63 @@ const projects = [
     linkLabel: "Live Demo"
   },
   {
+    name: 'CLOTHESLY WEATHER WARDROBE APP',
+    title: (
+      <>
+        CLOTHESLY <span className="font-light italic text-soft lowercase font-serif">weather</span><br />
+        WARDROBE APP
+      </>
+    ),
+    description: "I built a Flutter app that picks an outfit from the clothes you own and shows it on a 3D model you can turn around. It reads the local forecast and adjusts for your style, the occasion and how easily you feel the cold, then explains each choice. You can add clothes by photographing them, and your wardrobe still opens offline. Supabase handles accounts and saved wardrobes.",
+    image: "/assets/projects/clothesly.webp",
+    imageAlt: "Clothesly on three phones: today’s outfit on a 3D model for 52° and light rain, a wardrobe of shirts on a rail, and a page of looks to try",
+    secondImage: "/assets/projects/clothesly-more.webp",
+    secondImageAlt: "Clothesly on four phones: clothes found in photos, the 3D model’s body shapes, the hourly and daily forecast, and the reasons for today’s outfit",
+    github: "https://github.com/shivanjayb/Clothesly",
+    link: "https://github.com/shivanjayb/Clothesly/releases/latest/download/clothesly.apk",
+    linkLabel: "Download APK"
+  },
+  {
+    name: 'BNPL CREDIT SCORING API',
+    title: (
+      <>
+        BNPL CREDIT <br />
+        SCORING <span className="font-light italic text-soft lowercase font-serif">api</span>
+      </>
+    ),
+    description: "I built a prototype that decides buy now, pay later applications at checkout. A scikit-learn model estimates the risk, then a separate rules layer sets the credit limit and repayment plan and gives the reasons. The project includes a load-test tool and a React dashboard for latency, approvals and scores. Built with FastAPI and Redis.",
+    image: "/assets/projects/bnpl-credit-scoring.webp",
+    github: "https://github.com/shivanjayb/BNPL-Credit-Scoring"
+  },
+  {
+    name: 'TRADE LIFECYCLE EVENT ENGINE',
+    title: (
+      <>
+        TRADE LIFECYCLE <br />
+        EVENT <span className="font-light italic text-soft lowercase font-serif">engine</span>
+      </>
+    ),
+    description: "I built an engine that checks daily market prices for coupon payments, barrier breaches and early redemptions on structured products. Celery and Redis run the scheduled jobs, and a PostgreSQL constraint stops reruns from recording an event twice. It also has an audit log, four access roles and live alerts. Built with FastAPI and Next.js.",
+    image: "/assets/projects/trade-lifecycle-engine.webp",
+    github: "https://github.com/shivanjayb/Project-Trade-Lifecycle-Event-Engine/tree/main/trade-lifecycle-engine",
+    link: "https://tlee-trade-engine.vercel.app/",
+    linkLabel: "UI Preview"
+  },
+  {
+    name: 'TEDxKKWIEER EVENT WEBSITE',
+    title: (
+      <>
+        TEDx <span className="font-light italic text-soft lowercase font-serif">licensee</span><br />
+        EVENT WEBSITE
+      </>
+    ),
+    description: "I founded TEDxKKWIEER, my institute’s first TEDx event. I led more than 50 students across two editions for over 700 attendees and grew sponsorship revenue by more than 125%. Our event website brings together the speakers, talks, performances, partners and photo gallery from the 2025 and 2026 editions.",
+    image: "/assets/projects/tedxkkwieer.webp",
+    github: "https://github.com/shivanjayb/tedx26",
+    link: "https://tedxkkwieer.com/",
+    linkLabel: "Event Website"
+  },
+  {
     name: 'TERM SHEET PARSER & EXPLAINER',
     title: (
       <>
@@ -44,34 +101,6 @@ const projects = [
     linkLabel: "Live Demo"
   },
   {
-    name: 'TEDxKKWIEER EVENT WEBSITE',
-    title: (
-      <>
-        TEDx <span className="font-light italic text-soft lowercase font-serif">licensee</span><br />
-        EVENT WEBSITE
-      </>
-    ),
-    description: "I founded TEDxKKWIEER, my institute’s first TEDx event. I led more than 50 students across two editions for over 700 attendees and grew sponsorship revenue by more than 125%. Our event website brings together the speakers, talks, performances, partners and photo gallery from the 2025 and 2026 editions.",
-    image: "/assets/projects/tedxkkwieer.webp",
-    github: "https://github.com/shivanjayb/tedx26",
-    link: "https://tedxkkwieer.com/",
-    linkLabel: "Event Website"
-  },
-  {
-    name: 'TRADE LIFECYCLE EVENT ENGINE',
-    title: (
-      <>
-        TRADE LIFECYCLE <br />
-        EVENT <span className="font-light italic text-soft lowercase font-serif">engine</span>
-      </>
-    ),
-    description: "I built an engine that checks daily market prices for coupon payments, barrier breaches and early redemptions on structured products. Celery and Redis run the scheduled jobs, and a PostgreSQL constraint stops reruns from recording an event twice. It also has an audit log, four access roles and live alerts. Built with FastAPI and Next.js.",
-    image: "/assets/projects/trade-lifecycle-engine.webp",
-    github: "https://github.com/shivanjayb/Project-Trade-Lifecycle-Event-Engine/tree/main/trade-lifecycle-engine",
-    link: "https://tlee-trade-engine.vercel.app/",
-    linkLabel: "UI Preview"
-  },
-  {
     name: 'ADAPTIVE PAYMENT ROUTER',
     title: (
       <>
@@ -98,35 +127,6 @@ const projects = [
     github: "https://github.com/shivanjayb/company-brain",
     link: "https://company-brain-black.vercel.app/",
     linkLabel: "UI Preview"
-  },
-  {
-    name: 'CLOTHESLY WEATHER WARDROBE APP',
-    title: (
-      <>
-        CLOTHESLY <span className="font-light italic text-soft lowercase font-serif">weather</span><br />
-        WARDROBE APP
-      </>
-    ),
-    description: "I built a Flutter app that picks an outfit from the clothes you own and shows it on a 3D model you can turn around. It reads the local forecast and adjusts for your style, the occasion and how easily you feel the cold, then explains each choice. You can add clothes by photographing them, and your wardrobe still opens offline. Supabase handles accounts and saved wardrobes.",
-    image: "/assets/projects/clothesly.webp",
-    imageAlt: "Clothesly on three phones: today’s outfit on a 3D model for 52° and light rain, a wardrobe of shirts on a rail, and a page of looks to try",
-    secondImage: "/assets/projects/clothesly-more.webp",
-    secondImageAlt: "Clothesly on four phones: clothes found in photos, the 3D model’s body shapes, the hourly and daily forecast, and the reasons for today’s outfit",
-    github: "https://github.com/shivanjayb/Clothesly",
-    link: "https://github.com/shivanjayb/Clothesly/releases/latest/download/clothesly.apk",
-    linkLabel: "Download APK"
-  },
-  {
-    name: 'BNPL CREDIT SCORING API',
-    title: (
-      <>
-        BNPL CREDIT <br />
-        SCORING <span className="font-light italic text-soft lowercase font-serif">api</span>
-      </>
-    ),
-    description: "I built a prototype that decides buy now, pay later applications at checkout. A scikit-learn model estimates the risk, then a separate rules layer sets the credit limit and repayment plan and gives the reasons. The project includes a load-test tool and a React dashboard for latency, approvals and scores. Built with FastAPI and Redis.",
-    image: "/assets/projects/bnpl-credit-scoring.webp",
-    github: "https://github.com/shivanjayb/BNPL-Credit-Scoring"
   },
   {
     name: 'UIUX STUDIO AGENT SKILL',
