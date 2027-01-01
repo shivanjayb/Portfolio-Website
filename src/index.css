@@ -1,5 +1,71 @@
 @import "tailwindcss";
 
+@custom-variant light ([data-theme="light"] &);
+
+/* Theme colours. Dark is the default; light is set with data-theme on <html>. */
+:root {
+  color-scheme: dark;
+  --page: #050505;
+  --ink: #ffffff;
+  --soft: var(--color-gray-300);
+  --muted: var(--color-gray-400);
+  --accent: #ccff00;
+  --danger: var(--color-red-400);
+  --surface: #111111;
+  --strip: #030303;
+  --card: rgb(255 255 255 / 5%);
+  --card-hover: rgb(255 255 255 / 7%);
+  --title-from: #ffffff;
+  --title-via: var(--color-gray-300);
+  --title-to: var(--color-gray-800);
+  --hero-center: #222222;
+  --hero-edge: #000000;
+  --hero-veil: rgb(0 0 0 / 40%);
+  --contact-veil: rgb(0 0 0 / 70%);
+  --footer: #000000;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #fafaf7;
+  --ink: #111111;
+  --soft: #3f3f46;
+  --muted: #5b5b63;
+  --accent: #4d6600;
+  --danger: #b91c1c;
+  --surface: #ffffff;
+  --strip: #f0f0ea;
+  --card: #ffffff;
+  --card-hover: #ffffff;
+  --title-from: #111111;
+  --title-via: #3f3f46;
+  --title-to: #8a8a93;
+  --hero-center: #ffffff;
+  --hero-edge: #dcdcd4;
+  --hero-veil: transparent;
+  --contact-veil: rgb(250 250 247 / 70%);
+  --footer: #fafaf7;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-surface: var(--surface);
+  --color-strip: var(--strip);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-title-from: var(--title-from);
+  --color-title-via: var(--title-via);
+  --color-title-to: var(--title-to);
+  --color-hero-veil: var(--hero-veil);
+  --color-contact-veil: var(--contact-veil);
+  --color-footer: var(--footer);
+}
+
 /* Hide scrollbar globally but allow scrolling */
 ::-webkit-scrollbar {
   display: none;
@@ -12,8 +78,8 @@ body {
   scrollbar-width: none;
   /* Firefox */
   scroll-behavior: smooth;
-  background-color: #050505;
-  color: #ffffff;
+  background-color: var(--page);
+  color: var(--ink);
   font-family: 'Inter', sans-serif;
   margin: 0;
   padding: 0;

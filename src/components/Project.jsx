@@ -5,7 +5,7 @@ const projects = [
     name: 'FITZEN SPORTS VISION PLATFORM',
     title: (
       <>
-        FITZEN <span className="font-light italic text-gray-300 lowercase font-serif">ai</span><br />
+        FITZEN <span className="font-light italic text-soft lowercase font-serif">ai</span><br />
         SPORTS VISION PLATFORM
       </>
     ),
@@ -19,7 +19,7 @@ const projects = [
     name: 'TERM SHEET PARSER & EXPLAINER',
     title: (
       <>
-        TERM SHEET <span className="font-light italic text-gray-300 lowercase font-serif">rag</span><br />
+        TERM SHEET <span className="font-light italic text-soft lowercase font-serif">rag</span><br />
         DOCUMENT PARSER
       </>
     ),
@@ -47,7 +47,7 @@ const projects = [
     name: 'TEDxKKWIEER EVENT WEBSITE',
     title: (
       <>
-        TEDx <span className="font-light italic text-gray-300 lowercase font-serif">licensee</span><br />
+        TEDx <span className="font-light italic text-soft lowercase font-serif">licensee</span><br />
         EVENT WEBSITE
       </>
     ),
@@ -62,7 +62,7 @@ const projects = [
     title: (
       <>
         TRADE LIFECYCLE <br />
-        EVENT <span className="font-light italic text-gray-300 lowercase font-serif">engine</span>
+        EVENT <span className="font-light italic text-soft lowercase font-serif">engine</span>
       </>
     ),
     description: "I built an engine that checks daily market prices for coupon payments, barrier breaches and early redemptions on structured products. Celery and Redis run the scheduled jobs, and a PostgreSQL constraint stops reruns from recording an event twice. It also has an audit log, four access roles and live alerts. Built with FastAPI and Next.js.",
@@ -76,7 +76,7 @@ const projects = [
     title: (
       <>
         COMPANY BRAIN <br />
-        KNOWLEDGE <span className="font-light italic text-gray-300 lowercase font-serif">assistant</span>
+        KNOWLEDGE <span className="font-light italic text-soft lowercase font-serif">assistant</span>
       </>
     ),
     description: "I built an assistant that answers questions from a company’s GitHub, Notion, Slack and PDF content. A LangGraph pipeline routes each question by department, retrieves the evidence and returns a cited answer with a confidence score. Questions it can’t answer are logged to show gaps in the documentation. Built with FastAPI, ChromaDB and React.",
@@ -89,7 +89,7 @@ const projects = [
     name: 'CLOTHESLY WEATHER WARDROBE APP',
     title: (
       <>
-        CLOTHESLY <span className="font-light italic text-gray-300 lowercase font-serif">weather</span><br />
+        CLOTHESLY <span className="font-light italic text-soft lowercase font-serif">weather</span><br />
         WARDROBE APP
       </>
     ),
@@ -102,7 +102,7 @@ const projects = [
     title: (
       <>
         BNPL CREDIT <br />
-        SCORING <span className="font-light italic text-gray-300 lowercase font-serif">api</span>
+        SCORING <span className="font-light italic text-soft lowercase font-serif">api</span>
       </>
     ),
     description: "I built a prototype that decides buy now, pay later applications at checkout. A scikit-learn model estimates the risk, then a separate rules layer sets the credit limit and repayment plan and gives the reasons. The project includes a load-test tool and a React dashboard for latency, approvals and scores. Built with FastAPI and Redis.",
@@ -110,23 +110,11 @@ const projects = [
     github: "https://github.com/shivanjayb/BNPL-Credit-Scoring"
   },
   {
-    name: 'ANATOMY EXPLORER AR',
-    title: (
-      <>
-        ANATOMY <span className="font-light italic text-gray-300 lowercase font-serif">ar</span><br />
-        3D EXPLORER
-      </>
-    ),
-    description: "I built an interactive Unity atlas with 3,250 selectable body structures, from muscles and bones to nerves and organs. Students can search, isolate and rotate each layer. A companion mobile prototype places anatomy layers over a person seen through the camera, using ARKit on iOS and ML Kit on Android.",
-    image: "/assets/projects/anatomy-explorer-ar.webp",
-    github: "https://github.com/shivanjayb/Anatomy-Explorer-in-AR"
-  },
-  {
     name: 'UIUX STUDIO AGENT SKILL',
     title: (
       <>
         UIUX STUDIO <br />
-        AGENT <span className="font-light italic text-gray-300 lowercase font-serif">skill</span>
+        AGENT <span className="font-light italic text-soft lowercase font-serif">skill</span>
       </>
     ),
     description: "I made an open-source skill that helps coding agents research, review and improve interfaces. Its Python tools check source code against 15 rules and prepare survey forms and briefs for seven review areas, including accessibility and usability. It runs on the Python standard library and needs no API key.",
@@ -139,7 +127,7 @@ const projects = [
     name: 'INNOV-ERA 2025 HACKATHON WEBSITE',
     title: (
       <>
-        INNOV-ERA <span className="font-light italic text-gray-300 lowercase font-serif">2025</span><br />
+        INNOV-ERA <span className="font-light italic text-soft lowercase font-serif">2025</span><br />
         HACKATHON WEBSITE
       </>
     ),
@@ -151,7 +139,7 @@ const projects = [
     name: 'DESOC CLUB PORTAL',
     title: (
       <>
-        DESOC <span className="font-light italic text-gray-300 lowercase font-serif">club</span><br />
+        DESOC <span className="font-light italic text-soft lowercase font-serif">club</span><br />
         EVENT PORTAL
       </>
     ),
@@ -163,7 +151,7 @@ const projects = [
     name: 'TECHSABHA DEBATE WEBSITE',
     title: (
       <>
-        TECHSABHA <span className="font-light italic text-gray-300 lowercase font-serif">debate</span><br />
+        TECHSABHA <span className="font-light italic text-soft lowercase font-serif">debate</span><br />
         EVENT WEBSITE
       </>
     ),
@@ -174,34 +162,10 @@ const projects = [
     linkLabel: "Live Website"
   },
   {
-    name: 'SOLAR SYSTEM SIMULATION',
-    title: (
-      <>
-        SOLAR SYSTEM <br />
-        ORBIT <span className="font-light italic text-gray-300 lowercase font-serif">simulation</span>
-      </>
-    ),
-    description: "An academic computer graphics project that animates the planets along elliptical orbits around the Sun. The C++ program calculates each orbit with sine and cosine and draws the moving scene with the BGI graphics library.",
-    image: "/assets/projects/solar-system.webp",
-    github: "https://github.com/shivanjayb/Simulation-of-the-Solar-System-Using-Graph-Representation"
-  },
-  {
-    name: 'CALL CENTER MANAGEMENT SYSTEM',
-    title: (
-      <>
-        CALL CENTER <br />
-        MANAGEMENT <span className="font-light italic text-gray-300 lowercase font-serif">system</span>
-      </>
-    ),
-    description: "An academic data structures project in C++. A menu-driven program uses a stack to add, answer and track calls, with the latest call handled first. The repository also includes a visual linked-list explorer with a memory game.",
-    image: "/assets/projects/call-center.webp",
-    github: "https://github.com/shivanjayb/Call-Center-Management-System-using-Stack"
-  },
-  {
     name: 'DUAL LED FLASHER PCB',
     title: (
       <>
-        DUAL LED <span className="font-light italic text-gray-300 lowercase font-serif">flasher</span><br />
+        DUAL LED <span className="font-light italic text-soft lowercase font-serif">flasher</span><br />
         PCB DESIGN
       </>
     ),
@@ -213,22 +177,22 @@ const projects = [
 
 const Project = () => {
   return (
-    <div id="project" className="bg-[#050505] w-full text-white pt-10 md:pt-20 pb-24 px-6 md:px-16">
+    <div id="project" className="bg-page w-full text-ink pt-10 md:pt-20 pb-24 px-6 md:px-16">
 
       {/* Top Header Section */}
       <div className="flex flex-col lg:flex-row justify-between items-start w-full z-10 gap-12 lg:gap-0 mb-20 lg:mb-32">
 
         {/* Left Giant Title */}
         <div className="w-full lg:w-7/12 overflow-visible">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl leading-[0.9] uppercase flex items-center gap-3 whitespace-nowrap">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-title-from via-title-via to-title-to drop-shadow-2xl light:drop-shadow-none leading-[0.9] uppercase flex items-center gap-3 whitespace-nowrap">
             Selected
-            <span className="font-light italic text-gray-300 lowercase font-serif pr-4 pt-2 md:pt-4">work</span>
+            <span className="font-light italic text-soft lowercase font-serif pr-4 pt-2 md:pt-4">work</span>
           </h2>
         </div>
 
         {/* Right Description */}
         <div className="w-full lg:w-4/12 flex flex-col items-start lg:mt-4">
-          <p className="text-gray-300 text-sm md:text-base font-light leading-relaxed mb-8">
+          <p className="text-soft text-sm md:text-base font-light leading-relaxed mb-8">
             I build tools for athletes, financial analysts and students. Explore my work in computer vision, document processing and full-stack development.
           </p>
           <a href="https://github.com/shivanjayb?tab=repositories" target="_blank" rel="noopener noreferrer" className="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black font-medium text-xs md:text-sm hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors flex items-center gap-2">
@@ -248,7 +212,7 @@ const Project = () => {
             <div key={proj.name} className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center justify-between gap-12 lg:gap-16 w-full group`}>
 
               {/* Image Side */}
-              <div className="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-sm">
+              <div className="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-surface rounded-sm">
                 <img
                   src={proj.image}
                   alt={proj.name}
@@ -259,13 +223,13 @@ const Project = () => {
 
               {/* Text Side */}
               <div className="w-full lg:w-5/12 flex flex-col items-start">
-                <span className="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4">
+                <span className="text-accent text-xs md:text-sm font-bold tracking-widest uppercase mb-4">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <h3 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6">
+                <h3 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-ink leading-[1.1] uppercase mb-6">
                   {proj.title}
                 </h3>
-                <p className="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
+                <p className="text-muted text-sm md:text-base font-light leading-relaxed mb-10">
                   {proj.description}
                 </p>
 
@@ -278,7 +242,7 @@ const Project = () => {
                       </svg>
                     </a>
                   )}
-                  <a href={proj.github} target="_blank" rel="noopener noreferrer" className="cursor-pointer px-6 py-2.5 rounded-full border border-white/30 text-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors inline-flex items-center gap-2">
+                  <a href={proj.github} target="_blank" rel="noopener noreferrer" className="cursor-pointer px-6 py-2.5 rounded-full border border-ink/30 text-ink text-xs md:text-sm hover:bg-ink hover:text-page transition-colors inline-flex items-center gap-2">
                     GitHub
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
