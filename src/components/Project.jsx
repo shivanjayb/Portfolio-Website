@@ -72,6 +72,20 @@ const projects = [
     linkLabel: "UI Preview"
   },
   {
+    name: 'ADAPTIVE PAYMENT ROUTER',
+    title: (
+      <>
+        ADAPTIVE <span className="font-light italic text-soft lowercase font-serif">payment</span><br />
+        ROUTER
+      </>
+    ),
+    description: "I built a router that sends each payment to the bank most likely to approve it and moves traffic away when a bank starts failing. It runs against five simulated banks. In a simulated outage it lost 7 of 10,738 payments, while trying banks in a fixed order lost 95. A live console shows each bank’s health and why each bank was chosen. Built with FastAPI, PostgreSQL, Redis and React.",
+    image: "/assets/projects/adaptive-payment-router.webp",
+    imageAlt: "Payment router console during a simulated Bank B outage: a tablet shows payments moving to the other four banks, and a phone shows a payment that failed at Bank B and was approved by Bank C",
+    secondImage: "/assets/projects/adaptive-payment-router-more.webp",
+    secondImageAlt: "Payment router comparison chart: adaptive routing lost 7 simulated payments and a fixed order lost 95. A phone shows the success rate learned for each bank"
+  },
+  {
     name: 'COMPANY BRAIN',
     title: (
       <>
@@ -252,12 +266,14 @@ const Project = () => {
                       </svg>
                     </a>
                   )}
-                  <a href={proj.github} target="_blank" rel="noopener noreferrer" className="cursor-pointer px-6 py-2.5 rounded-full border border-ink/30 text-ink text-xs md:text-sm hover:bg-ink hover:text-page transition-colors inline-flex items-center gap-2">
-                    GitHub
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                    </svg>
-                  </a>
+                  {proj.github && (
+                    <a href={proj.github} target="_blank" rel="noopener noreferrer" className="cursor-pointer px-6 py-2.5 rounded-full border border-ink/30 text-ink text-xs md:text-sm hover:bg-ink hover:text-page transition-colors inline-flex items-center gap-2">
+                      GitHub
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                      </svg>
+                    </a>
+                  )}
                 </div>
               </div>
 
